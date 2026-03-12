@@ -20,7 +20,7 @@ services:
       - "1880:1880"
     environment:
       P12_PASSWORD: ${P12_PASSWORD:-}
-      P12_PATH: /documents/certificado.pfx
+      P12_PATH: /documents/certificado.p12
       INPUT_PDF: /documents/documento.pdf
       OUTPUT_PDF: /documents/documento-firmado-nodered.pdf
       TZ: America/Lima

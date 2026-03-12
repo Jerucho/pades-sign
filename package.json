@@ -15,6 +15,7 @@
   ],
   "scripts": {
     "sign:test": "node src/tests/test.sign.js",
+    "sign:verify": "node src/tests/verify.signature.js",
     "sign:cli": "node src/cli/sign.js",
     "pack:check": "npm pack --dry-run",
     "prepublishOnly": "npm run pack:check"

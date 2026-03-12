@@ -45,6 +45,12 @@ Salida esperada:
 
 - `documento-firmado.pdf`
 
+### 3) Verificar que la firma incluya SigningCertificateV2
+
+```bash
+npm run sign:verify -- ./data/documento-firmado-nodered.pdf
+```
+
 ### Variables de entorno (alternativa)
 
 ```bash
