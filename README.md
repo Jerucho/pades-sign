@@ -2,6 +2,46 @@
 
 Solucion minima para firmar PDFs con PAdES-B-B usando Node.js.
 
+## Uso como libreria
+
+```js
+const fs = require('fs');
+const PdfSigner = require('pdf-firma-pades');
+
+async function main() {
+  const signer = new PdfSigner('./certificado.pfx', 'TU_PASSWORD_PFX');
+  const input = fs.readFileSync('./documento.pdf');
+  const signed = await signer.sign(input);
+  fs.writeFileSync('./documento-firmado.pdf', signed);
+}
+
+main();
+```
+
+## Publicar en npm
+
+1. Inicia sesion en npm:
+
+```bash
+npm login
+```
+
+2. Verifica el paquete que se subira:
+
+```bash
+npm run pack:check
+```
+
+3. Publica:
+
+```bash
+npm publish --access public
+```
+
+Nota:
+- Si el nombre `pdf-firma-pades` ya existe en npm, cambia `name` en `package.json`.
+- Este paquete solo incluye la libreria (`src/index.js`, `src/crypto`, `src/pdf`).
+
 ## Levantar en local
 
 ### Requisitos
@@ -89,3 +129,36 @@ docker run --rm \
   -e OUTPUT_PDF=/data/documento-firmado.pdf \
   pdf-firma
 ```
+
+## Node-RED basico con la libreria
+
+Este proyecto incluye una instancia Node-RED preconfigurada para usar `PdfSigner`.
+
+### 1) Levantar Node-RED
+
+```bash
+docker compose up -d nodered
+```
+
+### 2) Abrir editor
+
+- URL: `http://localhost:1880`
+
+### 3) Ejecutar flow de firma
+
+En el tab `PDF Firma`:
+
+1. Haz clic en `Deploy`.
+2. Presiona el nodo `Firmar documento`.
+
+Entrada/salida por defecto:
+
+- Entrada: `/documents/documento.pdf`
+- Certificado: `/documents/certificado.pfx`
+- Salida: `/documents/documento-firmado-nodered.pdf`
+
+`/documents` apunta a la carpeta local `./data`.
+
+### 4) Contraseña del certificado
+
+Node-RED usa `P12_PASSWORD` del `.env` del proyecto.

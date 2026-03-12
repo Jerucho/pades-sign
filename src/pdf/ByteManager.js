@@ -15,13 +15,13 @@ class ByteManager {
       const actualStart = pdfBuffer.indexOf('<', contentsIndex) + 1;
       const actualEnd = pdfBuffer.indexOf('>', actualStart);
 
-      console.log("📍 Marcador no hallado, usando fallback de posición.");
+      console.log('Marcador no encontrado; se usará búsqueda por /Contents.');
       return { signatureStart: actualStart, signatureEnd: actualEnd };
     }
 
     const end = pdfBuffer.indexOf('>', start);
 
-    console.log(`✅ Espacio de firma encontrado entre bytes: ${start} y ${end}`);
+    console.log(`Espacio de firma encontrado entre bytes: ${start} y ${end}`);
     return {
       signatureStart: start,
       signatureEnd: end

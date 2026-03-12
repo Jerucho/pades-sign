@@ -1,15 +1,36 @@
 {
-  "name": "pdf_firma",
+  "name": "pdf-firma-pades",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Libreria Node.js para firma digital de PDF con PAdES Baseline (B-B).",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src/index.js",
+    "src/crypto",
+    "src/pdf",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "sign:test": "node src/tests/test.sign.js",
-    "sign:cli": "node src/cli/sign.js"
+    "sign:cli": "node src/cli/sign.js",
+    "pack:check": "npm pack --dry-run",
+    "prepublishOnly": "npm run pack:check"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "pdf",
+    "firma-digital",
+    "pades",
+    "cms",
+    "pkcs7"
+  ],
+  "author": "Jeremias Amador",
   "license": "ISC",
+  "engines": {
+    "node": ">=18"
+  },
   "type": "commonjs",
   "dependencies": {
     "node-forge": "^1.3.3",

@@ -10,3 +10,20 @@ services:
       OUTPUT_PDF: /data/documento-firmado.pdf
     volumes:
       - ./data:/data
+
+  nodered:
+    build:
+      context: .
+      dockerfile: nodered/Dockerfile
+    image: pdf-firma-nodered:latest
+    ports:
+      - "1880:1880"
+    environment:
+      P12_PASSWORD: ${P12_PASSWORD:-}
+      P12_PATH: /documents/certificado.pfx
+      INPUT_PDF: /documents/documento.pdf
+      OUTPUT_PDF: /documents/documento-firmado-nodered.pdf
+      TZ: America/Lima
+    volumes:
+      - ./nodered/data:/data
+      - ./data:/documents

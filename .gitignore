@@ -41,3 +41,12 @@ Thumbs.db
 *.crt
 *.key
 *.pdf
+
+# Node-RED runtime artifacts
+nodered/data/.config*.json
+nodered/data/.npm/
+nodered/data/lib/
+nodered/data/node_modules/
+nodered/data/package.json
+nodered/data/package-lock.json
+nodered/data/*_cred.json
