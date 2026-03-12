@@ -18,30 +18,6 @@ async function main() {
 main();
 ```
 
-## Publicar en npm
-
-1. Inicia sesion en npm:
-
-```bash
-npm login
-```
-
-2. Verifica el paquete que se subira:
-
-```bash
-npm run pack:check
-```
-
-3. Publica:
-
-```bash
-npm publish --access public
-```
-
-Nota:
-- Si el nombre `pdf-firma-pades` ya existe en npm, cambia `name` en `package.json`.
-- Este paquete solo incluye la libreria (`src/index.js`, `src/crypto`, `src/pdf`).
-
 ## Levantar en local
 
 ### Requisitos
