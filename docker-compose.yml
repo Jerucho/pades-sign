@@ -1,0 +1,12 @@
+services:
+  pdf-firma:
+    build: .
+    image: pdf-firma:latest
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      P12_PASSWORD: ${P12_PASSWORD:?Define P12_PASSWORD en .env o en el entorno}
+      P12_PATH: /data/certificado.pfx
+      INPUT_PDF: /data/documento.pdf
+      OUTPUT_PDF: /data/documento-firmado.pdf
+    volumes:
+      - ./data:/data
